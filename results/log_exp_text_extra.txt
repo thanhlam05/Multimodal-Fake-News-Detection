@@ -1,0 +1,12 @@
+S1 publisher: {'n_publishers': 55, 'test_publishers': 44, 'test_rows_seen_publisher': 303, 'test_rows': 303, 'class0_seen': 1.0, 'mixed_label_publishers': 0}
+S2 test(303): Acc=0.9076 MacroF1=0.8944 Rec0=0.8485 Prec0=0.8660 AUC=0.9658
+S2 val(303): Acc=0.8845 MacroF1=0.8691 Rec0=0.8200 Prec0=0.8283 AUC=0.9558
+S3 grouped mean: Acc=0.8357 MacroF1=0.8062 Rec0=0.7501 Prec0=0.7409 AUC=0.8848
+S3 grouped std : Acc=0.0619 MacroF1=0.0569 Rec0=0.0717 Prec0=0.1007 AUC=0.0566
+S3 pooled      : Acc=0.8357 MacroF1=0.8133 Rec0=0.7447 Prec0=0.7527 AUC=0.8826 CI Rec0: [np.float64(0.7102), np.float64(0.7765)]
+S4 5x5 mean    : Acc=0.9008 MacroF1=0.8876 Rec0=0.8477 Prec0=0.8510 AUC=0.9569
+S4 5x5 std     : Acc=0.0120 MacroF1=0.0132 Rec0=0.0246 Prec0=0.0276 AUC=0.0078
+S5 thr(MacroF1)=0.44: Acc=0.9109 MacroF1=0.8950 Rec0=0.7980 Prec0=0.9186 AUC=0.9658
+S5b thr(F2,c0)=0.63: Acc=0.8317 MacroF1=0.8238 Rec0=0.9495 Prec0=0.6714 AUC=0.9658
+S6 publisher-only: Acc=0.9967 MacroF1=0.9963 Rec0=1.0000 Prec0=0.9900
+Publisher lop 0/lop 1: 33 22

@@ -1,0 +1,2 @@
+model,accuracy,precision,recall,f1_score
+TF-IDF + Logistic Regression,0.9075907590759076,0.9271844660194175,0.9362745098039216,0.9317073170731708

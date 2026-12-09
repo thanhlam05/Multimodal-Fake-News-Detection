@@ -1,0 +1,8 @@
+numpy
+pandas
+scipy
+scikit-learn>=1.5
+matplotlib
+# chỉ cần cho exp_multimodal_extra.py (trích đặc trưng ảnh):
+tensorflow==2.15.1
+pillow

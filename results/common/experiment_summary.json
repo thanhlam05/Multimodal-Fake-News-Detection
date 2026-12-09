@@ -1,0 +1,108 @@
+{
+    "project": "Multimodal Fake News Detection",
+    "dataset": "ReCOVery",
+    "label_definition": {
+        "0": "Unreliable",
+        "1": "Reliable"
+    },
+    "common_dataset": {
+        "train": 873,
+        "validation": 188,
+        "test": 189,
+        "total": 1250
+    },
+    "models": {
+        "Text-only": {
+            "method": "TF-IDF + Logistic Regression",
+            "max_features": 10000,
+            "ngram_range": [
+                1,
+                2
+            ],
+            "class_weight": "balanced"
+        },
+        "Image-only": {
+            "method": "MobileNetV2 feature extraction + StandardScaler + Logistic Regression",
+            "input_size": [
+                224,
+                224
+            ],
+            "feature_dimension": 1280,
+            "class_weight": "balanced"
+        },
+        "Multimodal V2": {
+            "method": "TF-IDF + MobileNetV2 + L2 normalization + feature concatenation + Logistic Regression",
+            "text_dimension": 10000,
+            "image_dimension": 1280,
+            "total_dimension": 11280,
+            "class_weight": "balanced"
+        }
+    },
+    "results": [
+        {
+            "model": "Text-only",
+            "split": "validation",
+            "samples": 188,
+            "accuracy": 0.9627659574468084,
+            "f1_class_0": 0.8205128205128205,
+            "f1_class_1": 0.9792284866468842,
+            "macro_f1": 0.8998706535798524,
+            "weighted_f1": 0.9614996090468028
+        },
+        {
+            "model": "Image-only",
+            "split": "validation",
+            "samples": 188,
+            "accuracy": 0.8404255319148937,
+            "f1_class_0": 0.3478260869565217,
+            "f1_class_1": 0.9090909090909092,
+            "macro_f1": 0.6284584980237153,
+            "weighted_f1": 0.8463964342780255
+        },
+        {
+            "model": "Multimodal V2",
+            "split": "validation",
+            "samples": 188,
+            "accuracy": 0.952127659574468,
+            "f1_class_0": 0.7692307692307693,
+            "f1_class_1": 0.973293768545994,
+            "macro_f1": 0.8712622688883817,
+            "weighted_f1": 0.9504994973458892
+        },
+        {
+            "model": "Text-only",
+            "split": "test",
+            "samples": 189,
+            "accuracy": 0.9523809523809524,
+            "f1_class_0": 0.7906976744186046,
+            "f1_class_1": 0.9731343283582088,
+            "macro_f1": 0.8819160013884068,
+            "weighted_f1": 0.9509330424290504
+        },
+        {
+            "model": "Image-only",
+            "split": "test",
+            "samples": 189,
+            "accuracy": 0.8306878306878307,
+            "f1_class_0": 0.2727272727272727,
+            "f1_class_1": 0.9041916167664672,
+            "macro_f1": 0.5884594447468698,
+            "weighted_f1": 0.8273467495024381
+        },
+        {
+            "model": "Multimodal V2",
+            "split": "test",
+            "samples": 189,
+            "accuracy": 0.9576719576719576,
+            "f1_class_0": 0.8,
+            "f1_class_1": 0.9763313609467456,
+            "macro_f1": 0.8881656804733729,
+            "weighted_f1": 0.9548730471807396
+        }
+    ],
+    "limitations": [
+        "Image availability differs substantially between the two label classes.",
+        "Results are evaluated on the image-available common subset.",
+        "Reliability labels represent source reliability in ReCOVery, not independent verification of every news claim."
+    ]
+}
