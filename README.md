@@ -90,7 +90,7 @@ pip install -r requirements.txt
 Thử chạy từ thư mục gốc dự án:
 
 ```bash
-python app.py
+ streamlit run app.py
 ```
 
 Sau khi chạy, mở địa chỉ local được hiển thị trên Terminal, thường có dạng `http://127.0.0.1:...` hoặc `http://localhost:...`, bằng trình duyệt.
