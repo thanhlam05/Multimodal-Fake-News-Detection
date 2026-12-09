@@ -1,6 +1,4 @@
-import pypandoc
 
-readme = r"""# Multimodal Fake News Detection
 
 ## 1. Tóm tắt tiểu luận
 
