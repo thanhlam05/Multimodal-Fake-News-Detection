@@ -1,27 +1,7 @@
-# Multimodal Fake News Detection
-
-## 1. Tóm tắt tiểu luận
-Dự án nghiên cứu **phát hiện tin giả đa phương thức (Multimodal Fake News Detection)** kết hợp văn bản và hình ảnh trên bộ dữ liệu **ReCOVery** (`data/recovery-news-data.csv`).
-
-* **Phương pháp chia dữ liệu:** `common.py` dựng lại đúng phép chia gốc bằng `StratifiedGroupKFold` (20 fold, seed `42`, nhóm theo URL ảnh), tạo ra các tập với tỉ lệ/số lượng mẫu `463/946`, `100/203`, `99/204`.
-* **Thành phần dự án:** Bao gồm mã nguồn gốc (`prepare_and_split.py`, `train_*.py`, `app.py`, `check_sample_1384.py`, `evaluate_test_predictions.py`...), cùng các script thực nghiệm bổ sung trong `src/` và kết quả lưu tại `results/`.
-
----
-
-## 2. Cấu trúc thư mục
-* `data/` — Lưu dữ liệu gốc (`recovery-news-data.csv`), dữ liệu chung (`data/common/common_dataset.csv`) và ảnh/dữ liệu xử lý.
-* `models/` — Lưu mô hình đã huấn luyện / checkpoint.
-* `results/` — Lưu kết quả thực nghiệm và bảng/biểu đồ tổng hợp.
-* `src/` — Mã nguồn xử lý, huấn luyện và các script thực nghiệm bổ sung.
-* `app.py` — Ứng dụng web demo của dự án.
-* `check_sample_1384.py` — Script kiểm tra mẫu cụ thể (sample 1384).
-* `evaluate_test_predictions.py` — Script đánh giá dự đoán trên tập kiểm tra.
-* `requirements.txt` — Các thư viện cần cài đặt.
-
----
-
-## 3. Hướng dẫn chạy web
-1. Đặt file dữ liệu ReCOVery tại `data/recovery-news-data.csv` và chạy các lệnh từ **thư mục gốc dự án**.
-2. Cài đặt môi trường và thư viện:
-   ```powershell
-   pip install -r requirements.txt
+Multimodal Fake News Detection1. Tóm tắt tiểu luậnDự án nghiên cứu phát hiện tin giả đa phương thức (Multimodal Fake News Detection) kết hợp văn bản và hình ảnh trên bộ dữ liệu ReCOVery (data/recovery-news-data.csv).Phương pháp chia dữ liệu: common.py dựng lại đúng phép chia gốc bằng StratifiedGroupKFold (20 fold, seed 42, nhóm theo URL ảnh), tạo ra các tập mẫu theo cấu hình 463/946, 100/203, 99/204.Thành phần chính: Bao gồm mã nguồn gốc (prepare_and_split.py, train_*.py, app.py, check_sample_1384.py, evaluate_test_predictions.py...), thư mục src/ chứa các kịch bản thực nghiệm bổ sung, models/ chứa mô hình/checkpoint và results/ chứa kết quả thực nghiệm.2. Cấu trúc thư mụcdata/ — Lưu dữ liệu gốc (data/recovery-news-data.csv), dữ liệu đa phương thức chung (data/common/common_dataset.csv) và dữ liệu/ảnh liên quan.models/ — Lưu các mô hình đã huấn luyện hoặc checkpoint.results/ — Lưu kết quả thực nghiệm, bảng số liệu và biểu đồ.src/ — Mã nguồn xử lý, huấn luyện và các script thực nghiệm bổ sung.app.py — Ứng dụng web demo / giao diện suy luận của dự án.check_sample_1384.py — Script kiểm tra mẫu cụ thể (1384).evaluate_test_predictions.py — Script đánh giá dự đoán trên tập kiểm tra.requirements.txt — Danh sách thư viện phụ thuộc..gitignore — Cấu hình các file/thư mục loại trừ khỏi Git.3. Hướng dẫn chạy webLuôn thực hiện các bước dưới đây từ thư mục gốc dự án (Multimodal-Fake-News-Detection):Bước 1: Kích hoạt môi trường và cài thư việnpython -m venv venv
+.\venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+Bước 2: Chuẩn bị dữ liệu và mô hình đầu vàoĐặt file dữ liệu ReCOVery tại data/recovery-news-data.csv.Đảm bảo các file mô hình/checkpoint cần thiết (nếu app.py nạp mô hình có sẵn) nằm đúng đường dẫn trong models/ hoặc theo cấu hình trong app.py.Bước 3: Khởi chạy giao diện webChạy ứng dụng từ thư mục gốc dự án:python app.py
+Sau khi chạy, mở địa chỉ local (http://127.0.0.1:... hoặc http://localhost:...) được in ra trên Terminal bằng trình duyệt để sử dụng giao diện web.(Lưu ý: Nếu app.py được viết theo dạng Streamlit hoặc Gradio mà không tự mở server qua python app.py, hãy kiểm tra dòng khởi chạy ở cuối file app.py hoặc chạy tương ứng như streamlit run app.py.)Để dừng web server, nhấn Ctrl + C trên Terminal.4. Hướng dẫn chạy test và thực nghiệmChạy các lệnh dưới đây từ thư mục gốc dự án (sau khi bật môi trường ảo venv):Kiểm tra mẫu và đánh giá tập testpython check_sample_1384.py
+python evaluate_test_predictions.py
+Chạy thực nghiệm bổ sungLệnhCần ảnh?Trạng thái & ghi chúpython src/exp_text_extra.pyKhôngĐã chạy; kết quả lưu trong results/.python src/exp_multimodal_extra.pyCóChưa chạy trên ảnh thật (mới kiểm tra chạy thông trên đặc trưng ngẫu nhiên). Cần data/common/common_dataset.csv gồm các cột: news_id,title,body_text,reliability,split,image_path. Script tự cảnh báo nếu E1–E4 tái lập lệch > 0,01 so với báo cáo.
